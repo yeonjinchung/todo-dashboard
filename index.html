@@ -367,10 +367,10 @@
   .oitem-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;}
   .olink{
     font-size:12px;font-weight:800;color:var(--wine-mid);text-decoration:none;
-    background:var(--wine-soft);border-radius:9px;padding:7px 10px;
+    background:var(--wine-soft);border-radius:9px;padding:7px 10px;white-space:nowrap;flex:0 0 auto;
   }
   .olink:hover{background:var(--wine-tint);}
-  .obtn{border:0;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer;background:#F5EEF0;color:var(--ink-2);}
+  .obtn{border:0;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer;background:#F5EEF0;color:var(--ink-2);white-space:nowrap;flex:0 0 auto;}
   .obtn:active{transform:translateY(1px);}
   .obtn.send{background:linear-gradient(160deg,var(--wine-mid),var(--wine-deep));color:#fff;margin-left:auto;box-shadow:0 4px 12px rgba(125,29,63,.18);}
   .obtn.send[data-sent=true]{background:var(--sage-soft);color:var(--sage);box-shadow:none;}
@@ -1265,6 +1265,11 @@
   }
   function renderOffice() {
     var o = state.office;
+    if (view.officeCat !== 'all') {
+      var found = false;
+      for (var q = 0; q < o.sections.length; q++) if (o.sections[q].id === view.officeCat) found = true;
+      if (!found) view.officeCat = 'all';
+    }
     var line = el('#officeStatus');
     if (line) line.textContent = o.statusLine || '아직 브리핑이 없어요. 뽀가 정리해서 올려둘게요 🎀';
     var when = el('#officeUpdated');
