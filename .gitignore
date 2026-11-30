@@ -1,0 +1,6 @@
+# 개인 데이터가 담긴 파일은 저장소에 올리지 않는다
+seed_room.py
+verify.py
+update_office.py
+office-*.json
+*.local.json
