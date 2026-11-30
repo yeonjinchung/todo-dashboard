@@ -69,7 +69,7 @@ ids = [
     "todayLine", "progressTxt", "progressBar", "syncPill",
     "addForm", "addText", "addDue", "addDueField", "addDueClear", "addPri",
     "filters", "sortSel", "list", "empty", "toast", "toastBtn", "changeCode",
-    "brand", "tabs", "tabTodo", "tabOffice", "viewTodo", "viewOffice",
+    "brand", "todoSection", "officeSection", "officeTotal",
     "officeArt", "officeStatus", "officeUpdated", "officeChips", "officeSections",
     "officeEmpty", "statMonitor", "statDue", "statBooking", "statCheck",
 ]
@@ -87,6 +87,17 @@ for p in ["high", "mid", "low"]:
 for s in ["due", "pri", "new"]:
     if 'value="%s"' % s not in html:
         fail("정렬 옵션 없음: " + s)
+
+# 7-1) 탭 전환 UI가 남아 있지 않은지 (한 화면 통합)
+for bad in ['id="tabs"', 'id="tabTodo"', 'id="tabOffice"', 'id="viewTodo"',
+            'id="viewOffice"', 'role="tablist"', 'role="tab"']:
+    if bad in html:
+        fail("탭 UI가 남아 있음: " + bad)
+
+# 7-2) 스크립트가 참조하는 요소 id가 HTML에 모두 있는지 (오타·누락 조기 발견)
+for used in sorted(set(re.findall(r"el\('#([A-Za-z0-9_-]+)'\)", html))):
+    if used not in found_ids:
+        fail("스크립트가 찾는 id가 HTML에 없음: " + used)
 
 # 7) 인라인 이벤트 핸들러 금지
 if re.search(r'\son(click|change|input|submit|load)\s*=', html):
@@ -144,9 +155,10 @@ for m in ["completedAt", "DONE_TTL_MS", "2 * 24 * 60 * 60 * 1000", "pruneExpired
     if m not in html:
         fail("완료 2일 자동 삭제 로직 없음: " + m)
 
-# 14) 🎀 뽀의 비서실 탭
-for m in ["ppo-office.png", "#office", "normalizeOffice", "state.office",
-          "officeCat", "sendToTodo", "toggleOfficeItem", "뽀의 비서실"]:
+# 14) 🎀 뽀의 비서실 (투두와 한 화면)
+for m in ["ppo-office.png", "normalizeOffice", "state.office",
+          "officeCat", "sendToTodo", "toggleOfficeItem", "뽀의 비서실",
+          "뽀가 챙기고 있는 일", "내 투두"]:
     if m not in html:
         fail("비서실 기능이 빠짐: " + m)
 # office 데이터는 서버에서만 받아온다 — HTML에 섹션 데이터를 직접 넣지 않는다
@@ -159,7 +171,7 @@ for m in ['name="viewport"', 'viewport-fit=cover', 'apple-mobile-web-app-capable
         fail("모바일 메타 없음: " + m)
 
 print("파일: %s / %d bytes" % (PATH, size))
-print("검사 항목: %d개 id, 필터 3, 중요도 3, 정렬 3, 태그 짝, 완료 48시간 자동 삭제, 비서실 탭" % len(ids))
+print("검사 항목: %d개 id, 필터 3, 중요도 3, 정렬 3, 태그 짝, 완료 48시간 자동 삭제, 비서실+투두 단일 화면" % len(ids))
 if warns:
     for w in warns:
         print("WARN", w)

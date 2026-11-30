@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="To-Do">
+<meta name="apple-mobile-web-app-title" content="비서실">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="개인 To-Do List">
-<title>📌 To-Do</title>
+<meta name="description" content="🎀 뽀의 비서실 — 투두와 브리핑">
+<title>🎀 뽀의 비서실</title>
 <style>
   :root{
     --ink:#3B2A30;
@@ -95,7 +95,7 @@
   .top{
     position:sticky;top:0;z-index:30;
     margin:0 -16px 14px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;
-    background:rgba(255,255,255,.72);
+    background:rgba(252,248,249,.95);
     -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
     border-bottom:1px solid rgba(255,255,255,.85);
   }
@@ -232,6 +232,12 @@
   .item.done .badge{opacity:.6;}
   .actions{flex:0 0 auto;display:flex;gap:2px;margin-top:-2px;opacity:0;transition:opacity .15s;}
   .item:hover .actions,.item:focus-within .actions{opacity:1;}
+  @keyframes flashPulse{
+    0%{background:#FBE9EF;box-shadow:0 0 0 0 rgba(192,40,76,.22);}
+    70%{background:#FDF3F6;box-shadow:0 0 0 10px rgba(192,40,76,0);}
+    100%{background:transparent;box-shadow:none;}
+  }
+  .item.flash{border-radius:14px;animation:flashPulse 1.6s ease-out;}
   .icon{
     border:0;background:transparent;cursor:pointer;border-radius:9px;
     width:32px;height:32px;font-size:14px;line-height:1;color:var(--ink-2);
@@ -284,22 +290,26 @@
     padding:5px 10px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;
   }
 
-  /* ---------- 탭 ---------- */
-  .tabs{max-width:748px;margin:10px auto 0;display:flex;gap:5px;background:#F7EEF1;border-radius:14px;padding:4px;}
-  .tab{
-    flex:1 1 0;border:0;background:transparent;border-radius:11px;padding:9px 4px;cursor:pointer;
-    font-size:13.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;letter-spacing:-.02em;
+  /* ---------- 섹션 블록 (한 화면 흐름) ---------- */
+  .block{margin-top:20px;}
+  .block-head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+    padding:0 4px 9px;
   }
-  .tab:active{transform:translateY(1px);}
-  .tab[aria-selected=true]{background:#fff;color:var(--wine-deep);box-shadow:0 3px 10px rgba(125,29,63,.14);}
-  body.office-on .progress{display:none;}
+  .block-title{
+    margin:0;display:flex;align-items:center;gap:7px;
+    font-size:17px;font-weight:900;color:var(--wine-deep);letter-spacing:-.03em;
+  }
+  .block-emoji{font-size:16px;line-height:1;}
+  .block-note{font-size:11.5px;font-weight:800;color:var(--ink-3);white-space:nowrap;}
+  .block-head .progress{min-width:110px;}
 
   /* ---------- 🎀 뽀의 비서실 ---------- */
-  .hero{margin-top:2px;overflow:hidden;}
+  .hero{margin-top:2px;overflow:hidden;display:grid;grid-template-columns:116px minmax(0,1fr);align-items:stretch;}
   .hero-art{background:linear-gradient(180deg,#FDF7F3,#FBF0F3);}
-  .hero-art img{display:block;width:100%;height:auto;max-height:380px;object-fit:contain;}
-  .hero-side{padding:14px 16px 15px;}
-  .hero-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+  .hero-art img{display:block;width:100%;height:100%;min-height:148px;object-fit:cover;object-position:54% 54%;}
+  .hero-side{padding:12px 14px 13px;display:flex;flex-direction:column;justify-content:center;}
+  .hero-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;}
   .hero-name{font-size:13.5px;font-weight:900;color:var(--wine);letter-spacing:-.02em;}
   .hero-when{font-size:11.5px;font-weight:700;color:var(--ink-3);}
   .bubble{
@@ -312,9 +322,16 @@
     background:var(--wine-soft);transform:rotate(45deg);border-radius:2px;
   }
   @media (min-width:640px){
-    .hero{display:grid;grid-template-columns:280px minmax(0,1fr);align-items:center;}
-    .hero-art img{height:100%;max-height:290px;}
+    .hero{grid-template-columns:270px minmax(0,1fr);align-items:center;}
+    .hero-art img{min-height:0;max-height:280px;object-fit:contain;}
+    .hero-side{padding:16px 18px;}
     .bubble{font-size:15px;}
+  }
+  @media (max-width:430px){
+    .hero{grid-template-columns:minmax(0,1fr);}
+    .hero-art img{height:158px;min-height:0;object-fit:cover;object-position:50% 56%;}
+    .hero-side{padding:11px 13px 13px;}
+    .hero-when{font-size:11px;}
   }
 
   .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;}
@@ -351,7 +368,6 @@
   }
   .osec-head:hover .osec-title{color:var(--wine);}
   .osec-head:hover .osec-caret{border-color:var(--wine-mid);}
-  body.office-on #ttlNote{display:none;}
   .osec[data-open=false] .osec-body{display:none;}
   .osec[data-open=false] .osec-caret{transform:rotate(-45deg);margin-top:2px;}
   .osec-body{padding:0 12px 10px;}
@@ -445,87 +461,92 @@
   <header class="top">
     <div class="top-inner">
       <div>
-        <div class="brand" id="brand">📌 To-Do</div>
+        <div class="brand" id="brand">🎀 뽀의 비서실</div>
         <div class="date-line" id="todayLine"></div>
       </div>
       <div class="top-right">
+        <span class="pill sync wait" id="syncPill">🟠 연결 중</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card hero" id="officeHero">
+      <div class="hero-art">
+        <img id="officeArt" src="ppo-office.png" alt="🎀 뽀의 비서실 — 책상 앞에서 일하는 뽀" width="1024" height="1024" decoding="async">
+      </div>
+      <div class="hero-side">
+        <div class="hero-head">
+          <span class="hero-name">🎀 뽀의 브리핑</span>
+          <span class="hero-when" id="officeUpdated"></span>
+        </div>
+        <div class="bubble" id="officeStatus">비서실 브리핑을 불러오는 중이에요…</div>
+      </div>
+    </section>
+
+    <section class="stats" id="officeStats">
+      <div class="stat"><span class="stat-ico">📡</span><b id="statMonitor">0</b><span class="stat-lbl">모니터링</span></div>
+      <div class="stat"><span class="stat-ico">⏳</span><b id="statDue">0</b><span class="stat-lbl">마감·일정</span></div>
+      <div class="stat"><span class="stat-ico">🧳</span><b id="statBooking">0</b><span class="stat-lbl">예약·여행</span></div>
+      <div class="stat"><span class="stat-ico">👀</span><b id="statCheck">0</b><span class="stat-lbl">확인 필요</span></div>
+    </section>
+
+    <section class="block" id="todoSection">
+      <div class="block-head">
+        <h2 class="block-title"><span class="block-emoji">📌</span> 내 투두</h2>
         <div class="progress">
           <div class="progress-txt" id="progressTxt"></div>
           <div class="bar"><i id="progressBar"></i></div>
         </div>
-        <span class="pill sync wait" id="syncPill">🟠 연결 중</span>
       </div>
-    </div>
-    <nav class="tabs" id="tabs" role="tablist" aria-label="화면 전환">
-      <button class="tab" id="tabTodo" type="button" role="tab" data-tab="todo" aria-selected="true">📝 투두</button>
-      <button class="tab" id="tabOffice" type="button" role="tab" data-tab="office" aria-selected="false">🎀 뽀의 비서실</button>
-    </nav>
-  </header>
 
-  <main>
-    <div id="viewTodo">
-    <section class="card add-card">
-      <form id="addForm" autocomplete="off">
-        <input class="add-text" id="addText" type="text" placeholder="할 일을 입력하세요" maxlength="200" aria-label="새 할 일">
-        <div class="add-row">
-          <div class="datefield" id="addDueField">
-            <span class="cal">📅</span>
-            <span class="ph">마감일</span>
-            <input type="date" id="addDue" aria-label="마감일">
-            <button type="button" class="clear" id="addDueClear" aria-label="마감일 지우기">✕</button>
+      <section class="card add-card">
+        <form id="addForm" autocomplete="off">
+          <input class="add-text" id="addText" type="text" placeholder="할 일을 입력하세요" maxlength="200" aria-label="새 할 일">
+          <div class="add-row">
+            <div class="datefield" id="addDueField">
+              <span class="cal">📅</span>
+              <span class="ph">마감일</span>
+              <input type="date" id="addDue" aria-label="마감일">
+              <button type="button" class="clear" id="addDueClear" aria-label="마감일 지우기">✕</button>
+            </div>
+            <div class="seg" id="addPri" role="radiogroup" aria-label="중요도">
+              <button type="button" data-pri="high" aria-checked="false" role="radio">🔥<span class="lbl">높음</span></button>
+              <button type="button" data-pri="mid" aria-checked="true" role="radio">⭐<span class="lbl">보통</span></button>
+              <button type="button" data-pri="low" aria-checked="false" role="radio">🌿<span class="lbl">낮음</span></button>
+            </div>
+            <button class="add-btn" type="submit">추가</button>
           </div>
-          <div class="seg" id="addPri" role="radiogroup" aria-label="중요도">
-            <button type="button" data-pri="high" aria-checked="false" role="radio">🔥<span class="lbl">높음</span></button>
-            <button type="button" data-pri="mid" aria-checked="true" role="radio">⭐<span class="lbl">보통</span></button>
-            <button type="button" data-pri="low" aria-checked="false" role="radio">🌿<span class="lbl">낮음</span></button>
-          </div>
-          <button class="add-btn" type="submit">추가</button>
-        </div>
-      </form>
-    </section>
-
-    <section class="card list-card">
-      <div class="list-head">
-        <div class="filters" id="filters">
-          <button type="button" data-filter="all" aria-pressed="true">전체 <b id="cntAll">0</b></button>
-          <button type="button" data-filter="active" aria-pressed="false">진행 중 <b id="cntActive">0</b></button>
-          <button type="button" data-filter="done" aria-pressed="false">완료 <b id="cntDone">0</b></button>
-        </div>
-        <select class="sortsel" id="sortSel" aria-label="정렬">
-          <option value="due">마감 임박순</option>
-          <option value="pri">중요도순</option>
-          <option value="new">최근 추가순</option>
-        </select>
-      </div>
-      <ul class="list" id="list"></ul>
-      <div class="empty" id="empty" hidden>
-        <div class="ico">🗒️</div>
-        <p>여기는 비어 있어요</p>
-        <span>위에서 할 일을 추가해 보세요.</span>
-      </div>
-    </section>
-    </div>
-
-    <div id="viewOffice" hidden>
-      <section class="card hero" id="officeHero">
-        <div class="hero-art">
-          <img id="officeArt" src="ppo-office.png" alt="🎀 뽀의 비서실 — 책상 앞에서 일하는 뽀" width="1024" height="1024" decoding="async">
-        </div>
-        <div class="hero-side">
-          <div class="hero-head">
-            <span class="hero-name">🎀 뽀의 브리핑</span>
-            <span class="hero-when" id="officeUpdated"></span>
-          </div>
-          <div class="bubble" id="officeStatus">비서실 브리핑을 불러오는 중이에요…</div>
-        </div>
+        </form>
       </section>
 
-      <section class="stats" id="officeStats">
-        <div class="stat"><span class="stat-ico">📡</span><b id="statMonitor">0</b><span class="stat-lbl">모니터링</span></div>
-        <div class="stat"><span class="stat-ico">⏳</span><b id="statDue">0</b><span class="stat-lbl">마감·일정</span></div>
-        <div class="stat"><span class="stat-ico">🧳</span><b id="statBooking">0</b><span class="stat-lbl">예약·여행</span></div>
-        <div class="stat"><span class="stat-ico">👀</span><b id="statCheck">0</b><span class="stat-lbl">확인 필요</span></div>
+      <section class="card list-card">
+        <div class="list-head">
+          <div class="filters" id="filters">
+            <button type="button" data-filter="all" aria-pressed="true">전체 <b id="cntAll">0</b></button>
+            <button type="button" data-filter="active" aria-pressed="false">진행 중 <b id="cntActive">0</b></button>
+            <button type="button" data-filter="done" aria-pressed="false">완료 <b id="cntDone">0</b></button>
+          </div>
+          <select class="sortsel" id="sortSel" aria-label="정렬">
+            <option value="due">마감 임박순</option>
+            <option value="pri">중요도순</option>
+            <option value="new">최근 추가순</option>
+          </select>
+        </div>
+        <ul class="list" id="list"></ul>
+        <div class="empty" id="empty" hidden>
+          <div class="ico">🗒️</div>
+          <p>여기는 비어 있어요</p>
+          <span>위에서 할 일을 추가해 보세요.</span>
+        </div>
       </section>
+    </section>
+
+    <section class="block" id="officeSection">
+      <div class="block-head">
+        <h2 class="block-title"><span class="block-emoji">🗂️</span> 뽀가 챙기고 있는 일</h2>
+        <span class="block-note" id="officeTotal"></span>
+      </div>
 
       <div class="chips" id="officeChips" role="group" aria-label="카테고리"></div>
 
@@ -538,12 +559,12 @@
           <span>뽀가 정리한 브리핑이 여기에 카드로 쌓여요.</span>
         </div>
       </section>
-    </div>
+    </section>
 
     <footer>
       <span class="foot-note" id="updatedLine"></span>
       <span class="foot-note" id="ttlNote">완료한 일은 2일 뒤 자동으로 지워져요</span>
-      <button class="linkbtn" id="changeCode" type="button">코드 다시 입력</button>
+      <button class="linkbtn" id="changeCode" type="button">코드 변경</button>
     </footer>
   </main>
 </div>
@@ -570,7 +591,7 @@
 
   /* ============ 상태 ============ */
   var state = { version: 1, items: [], updatedAt: 0, office: emptyOffice() };
-  var view = { filter: 'all', sort: 'due', editing: null, tab: 'todo', officeCat: 'all', officeOpen: {} };
+  var view = { filter: 'all', sort: 'due', editing: null, officeCat: 'all', officeOpen: {} };
   var roomKey = '', sbClient = null, roomChan = null, pushTimer = 0;
   var applyingRemote = false, joined = false, localOnly = false, booted = false;
   var lastDeleted = null, toastTimer = 0;
@@ -1295,6 +1316,8 @@
       for (i = 0; i < o.sections.length; i++) {
         for (j = 0; j < o.sections[i].items.length; j++) if (!o.sections[i].items[j].done) left++;
       }
+      var totalEl = el('#officeTotal');
+      if (totalEl) totalEl.textContent = left ? left + '건 챙기는 중' : '';
       chips.appendChild(buildChip('all', '✨', '전체', left));
       for (i = 0; i < o.sections.length; i++) {
         var s = o.sections[i], n = 0;
@@ -1419,13 +1442,15 @@
   function sendToTodo(item) {
     for (var i = 0; i < state.items.length; i++) {
       if (!state.items[i].done && state.items[i].text === item.title) {
-        showToast('이미 투두에 있어요', false);
+        showToast('이미 내 투두에 있어요', false);
+        focusTodo(state.items[i].id);
         return;
       }
     }
     var pri = item.status === '마감임박' ? 'high' : (item.status === '모니터링' ? 'low' : 'mid');
+    var id = uid();
     state.items.push({
-      id: uid(),
+      id: id,
       text: item.title.slice(0, 200),
       due: parseDue(item.due) ? item.due : null,
       pri: pri,
@@ -1435,8 +1460,22 @@
       doneTs: null
     });
     item.sentAt = Date.now();
+    /* 새 항목이 바로 보이도록 필터를 풀고 리스트 쪽으로 부드럽게 초점을 옮긴다 */
+    view.filter = 'all';
+    view.editing = null;
     touch();
-    showToast('📝 투두에 담았어요', false);
+    showToast('📌 내 투두에 담았어요', false);
+    focusTodo(id);
+  }
+  function focusTodo(id) {
+    setTimeout(function () {
+      var li = el('#list .item[data-id="' + id + '"]');
+      if (!li) return;
+      try { li.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch (e) { try { li.scrollIntoView(); } catch (e2) {} }
+      li.classList.add('flash');
+      setTimeout(function () { li.classList.remove('flash'); }, 1700);
+    }, 40);
   }
   function toggleOfficeItem(secId, itemId) {
     var target = null;
@@ -1557,38 +1596,8 @@
     }, withUndo ? 9000 : 2000);
   }
 
-  /* ============ 탭 ============ */
-  function tabFromHash() {
-    return /^#office$/i.test(location.hash || '') ? 'office' : 'todo';
-  }
-  function setTab(tab, fromHash) {
-    view.tab = tab === 'office' ? 'office' : 'todo';
-    var vt = el('#viewTodo'), vo = el('#viewOffice');
-    if (vt) vt.hidden = view.tab !== 'todo';
-    if (vo) vo.hidden = view.tab !== 'office';
-    document.body.classList.toggle('office-on', view.tab === 'office');
-    var brand = el('#brand');
-    if (brand) brand.textContent = view.tab === 'office' ? '🎀 뽀의 비서실' : '📌 To-Do';
-    document.title = view.tab === 'office' ? '🎀 뽀의 비서실' : '📌 To-Do';
-    els('#tabs .tab').forEach(function (b) {
-      b.setAttribute('aria-selected', b.getAttribute('data-tab') === view.tab ? 'true' : 'false');
-    });
-    if (!fromHash) {
-      try {
-        if (view.tab === 'office') history.replaceState(null, '', location.pathname + location.search + '#office');
-        else history.replaceState(null, '', location.pathname + location.search);
-      } catch (e) {}
-    }
-    if (view.tab === 'office') renderOffice();
-  }
-
   /* ============ 이벤트 ============ */
   function bind() {
-    /* 탭 */
-    els('#tabs .tab').forEach(function (b) {
-      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
-    });
-    window.addEventListener('hashchange', function () { setTab(tabFromHash()); });
     /* 필터 */
     els('#filters button').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -1697,7 +1706,6 @@
     }
     renderAll();
     bind();
-    setTab(tabFromHash(), true);
     var pin = savedPin();
     if (pin) {
       showGate(true, '연결 중…');

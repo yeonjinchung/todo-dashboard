@@ -5,3 +5,4 @@ update_office.py
 office-*.json
 *.local.json
 __pycache__/
+state-*.json
