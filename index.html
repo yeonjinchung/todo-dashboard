@@ -344,12 +344,16 @@
   .osec-emoji{font-size:17px;line-height:1;}
   .osec-title{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:900;color:var(--wine-deep);letter-spacing:-.02em;}
   .osec-count{font-size:11.5px;font-weight:900;color:var(--wine);background:var(--wine-soft);border-radius:99px;padding:2px 8px;}
-  .osec-caret{color:var(--ink-2);font-size:14px;line-height:1;width:14px;text-align:center;transition:transform .15s;}
+  .osec-caret{
+    width:8px;height:8px;flex:0 0 auto;margin:-3px 3px 0 0;border-radius:1px;
+    border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);
+    transform:rotate(45deg);transition:transform .15s;
+  }
   .osec-head:hover .osec-title{color:var(--wine);}
-  .osec-head:hover .osec-caret{color:var(--wine-mid);}
+  .osec-head:hover .osec-caret{border-color:var(--wine-mid);}
   body.office-on #ttlNote{display:none;}
   .osec[data-open=false] .osec-body{display:none;}
-  .osec[data-open=false] .osec-caret{transform:rotate(-90deg);}
+  .osec[data-open=false] .osec-caret{transform:rotate(-45deg);margin-top:2px;}
   .osec-body{padding:0 12px 10px;}
 
   .oitem{border-top:1px solid #FAF1F3;padding:11px 2px 12px;}
@@ -1339,7 +1343,7 @@
     head.appendChild(mk('span', 'osec-emoji', sec.emoji || '•'));
     head.appendChild(mk('span', 'osec-title', sec.title));
     head.appendChild(mk('span', 'osec-count', String(sec.items.length)));
-    head.appendChild(mk('span', 'osec-caret', '▾'));
+    head.appendChild(mk('span', 'osec-caret', ''));
     head.addEventListener('click', function () {
       view.officeOpen[sec.id] = open;
       renderOffice();
