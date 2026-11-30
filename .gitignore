@@ -4,3 +4,4 @@ verify.py
 update_office.py
 office-*.json
 *.local.json
+__pycache__/
