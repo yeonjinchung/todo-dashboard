@@ -344,7 +344,10 @@
   .osec-emoji{font-size:17px;line-height:1;}
   .osec-title{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:900;color:var(--wine-deep);letter-spacing:-.02em;}
   .osec-count{font-size:11.5px;font-weight:900;color:var(--wine);background:var(--wine-soft);border-radius:99px;padding:2px 8px;}
-  .osec-caret{color:var(--ink-3);font-size:12px;transition:transform .15s;}
+  .osec-caret{color:var(--ink-2);font-size:14px;line-height:1;width:14px;text-align:center;transition:transform .15s;}
+  .osec-head:hover .osec-title{color:var(--wine);}
+  .osec-head:hover .osec-caret{color:var(--wine-mid);}
+  body.office-on #ttlNote{display:none;}
   .osec[data-open=false] .osec-body{display:none;}
   .osec[data-open=false] .osec-caret{transform:rotate(-90deg);}
   .osec-body{padding:0 12px 10px;}
